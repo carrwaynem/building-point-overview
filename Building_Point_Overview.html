@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Building Point Pacific — Business Brain Overview</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --surface-2: #1a2236;
+    --border: rgba(255,255,255,0.07);
+    --text: #f0f4ff;
+    --text-muted: #8896b3;
+    --text-faint: #4a5568;
+    --accent: #3b9eff;
+    --accent-soft: rgba(59,158,255,0.12);
+    --accent-glow: rgba(59,158,255,0.05);
+    --gold: #e8c97a;
+    --gold-soft: rgba(232,201,122,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 72px 32px 120px;
+  }
+
+  /* ── Header ── */
+  .header { margin-bottom: 72px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    opacity: 0.85;
+  }
+
+  .eyebrow-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .header h1 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 400;
+    line-height: 1.18;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    max-width: 600px;
+  }
+
+  /* ── Sections ── */
+  .section { margin-bottom: 64px; }
+
+  .section-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    opacity: 0.7;
+  }
+
+  h2 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: clamp(21px, 3vw, 27px);
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.32;
+    margin-bottom: 20px;
+  }
+
+  h2 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-size: 16px;
+    line-height: 1.78;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 56px 0;
+  }
+
+  /* ── Problem cards ── */
+  .card-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .card-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+    margin-top: 1px;
+  }
+
+  .card-body h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+  }
+
+  .card-body p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── Highlight box ── */
+  .highlight-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 28px 30px;
+    margin-top: 28px;
+  }
+
+  .highlight-box p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: var(--text-muted);
+  }
+
+  .highlight-box p strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Impact cards ── */
+  .impact-grid {
+    display: grid;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .impact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .impact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+    opacity: 0.4;
+  }
+
+  .impact-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .impact-header h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 8px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+
+  .impact-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* ── Collab box ── */
+  .collab-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 36px;
+    margin-top: 28px;
+  }
+
+  .collab-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 8px;
+  }
+
+  .collab-col h4 {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+
+  .collab-col.ecrof h4 { color: var(--accent); }
+  .collab-col.partner h4 { color: var(--gold); }
+
+  .collab-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .collab-col li {
+    font-size: 14px;
+    color: var(--text-muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.55;
+  }
+
+  .collab-col.ecrof li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    opacity: 0.45;
+    font-size: 11px;
+    top: 3px;
+  }
+
+  .collab-col.partner li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    opacity: 0.45;
+    font-size: 11px;
+    top: 3px;
+  }
+
+  .collab-note {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text-faint);
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 28px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, var(--accent-glow), transparent 70%);
+    pointer-events: none;
+  }
+
+  .cta-block h3 {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-size: 24px;
+    font-weight: 400;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .cta-block p {
+    font-size: 15px;
+    color: var(--text-muted);
+    max-width: 460px;
+    margin: 0 auto 28px;
+  }
+
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 14px;
+    color: var(--text-muted);
+  }
+
+  .contact-pill strong {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .footer-brand { font-size: 13px; color: var(--text-faint); font-weight: 500; }
+  .footer-brand span { color: var(--text-muted); }
+  .footer-note { font-size: 12px; color: var(--text-faint); font-style: italic; }
+
+  /* ── Responsive ── */
+  @media (max-width: 580px) {
+    .page { padding: 48px 20px 80px; }
+    .collab-row { grid-template-columns: 1fr; gap: 28px; }
+    .collab-box { padding: 24px; }
+    .cta-block { padding: 28px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="eyebrow">
+      <div class="eyebrow-dot"></div>
+      Prepared for Todd Karaim &amp; team · Building Point Pacific
+    </div>
+    <h1>The Business Brain.<br><em>What it is and what changes.</em></h1>
+    <p class="header-sub">
+      A plain-language overview of what the Business Brain delivers,
+      why it fits Building Point Pacific directly, and how we work together to make it happen.
+    </p>
+  </header>
+
+  <!-- The Problem -->
+  <section class="section">
+    <div class="section-label">The Problem</div>
+    <h2>El's knowledge is what runs this business.<br><em>But it's not accessible to anyone else.</em></h2>
+    <p>
+      In the conversation you had, El described something common to businesses at her stage:
+      the person leading the operation carries the expertise, the client context, and the judgment
+      that everything depends on. None of it is documented. It exists inside one person.
+    </p>
+    <p>
+      When El is present, things run well. When she travels — which is frequent —
+      gaps appear. The team works from their best guess. Support quality varies.
+      Handoffs lose context. Clients feel the difference.
+    </p>
+    <p>
+      That is the problem we solve.
+    </p>
+
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">✈️</div>
+        <div class="card-body">
+          <h3>When El travels, the team loses access to what she knows</h3>
+          <p>Frequent travel creates knowledge gaps that affect how customer cases, support requests, and regional inquiries get handled.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔁</div>
+        <div class="card-body">
+          <h3>Every customer interaction requires custom handling — by El</h3>
+          <p>The logic for how to respond to different customers is in her head. Each communication gets handled manually, eating time that should go elsewhere.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">📋</div>
+        <div class="card-body">
+          <h3>Team handoffs break down without her</h3>
+          <p>When a case transfers internally, client context — preferences, history, technical background — doesn't transfer with it. The next person starts without the full picture.</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🗺️</div>
+        <div class="card-body">
+          <h3>Multi-region support with no shared reference</h3>
+          <p>California and the Pacific Northwest have different customers with different needs. That knowledge exists in El. It is not documented anywhere the team can draw from.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- What the Brain Is -->
+  <section class="section">
+    <div class="section-label">What It Is</div>
+    <h2>A complete, working reference<br><em>for how Building Point Pacific operates.</em></h2>
+
+    <div class="highlight-box">
+      <p>
+        The Business Brain is a <strong>structured document that captures everything
+        the business depends on El to know</strong> — how she communicates, how she evaluates
+        clients and situations, what makes Building Point Pacific different from alternatives,
+        and the judgment calls her team cannot currently make without her.
+      </p>
+      <p>
+        Once built, the team has a working reference they can draw from directly.
+        Any connected system your team deploys can run from it accurately.
+        El's knowledge stays accessible — even when she is not in the room.
+      </p>
+    </div>
+
+    <p style="margin-top: 24px;">
+      The output is not a report and it is not a training manual.
+      It is a living operational reference that covers how the business communicates,
+      how it sells, how it serves clients, and how decisions get made — documented
+      in Building Point Pacific's own language, ready to use.
+    </p>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Direct Impact -->
+  <section class="section">
+    <div class="section-label">The Impact</div>
+    <h2>What changes at Building Point Pacific<br><em>once the Brain is in place.</em></h2>
+
+    <div class="impact-grid">
+      <div class="impact-card">
+        <div class="impact-header">
+          <h3>Regional customer support no longer depends on El's availability</h3>
+          <span class="tag">Support Quality</span>
+        </div>
+        <p>
+          The regional knowledge El carries — how California clients operate differently
+          from Pacific Northwest clients, what they care about, how to approach them —
+          becomes something the whole team can access and act on consistently.
+        </p>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-header">
+          <h3>Client communications can be handled without routing back to El</h3>
+          <span class="tag">Bandwidth</span>
+        </div>
+        <p>
+          The judgment behind how El handles each client communication gets structured
+          into a reference the team can execute from. The quality stays consistent.
+          El stops being the required step in every response.
+        </p>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-header">
+          <h3>Handoffs carry context instead of losing it</h3>
+          <span class="tag">Continuity</span>
+        </div>
+        <p>
+          When cases move between team members — or when El is traveling and unavailable —
+          the client context moves with them. The receiving person has what they need
+          without needing to ask El to brief them.
+        </p>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-header">
+          <h3>New team members have something real to operate from</h3>
+          <span class="tag">Onboarding</span>
+        </div>
+        <p>
+          El noted that replicating her knowledge through hiring is expensive and fragile.
+          The Brain does not eliminate onboarding — but it gives new staff a concrete
+          reference instead of months of shadowing her.
+        </p>
+      </div>
+
+      <div class="impact-card">
+        <div class="impact-header">
+          <h3>Every system your team builds runs on accurate inputs from day one</h3>
+          <span class="tag">Foundation</span>
+        </div>
+        <p>
+          Any communications, routing, or support infrastructure deployed without
+          documented business logic runs on assumptions. With the Brain in place,
+          the systems your team builds reflect how Building Point Pacific actually operates —
+          not a generic template layered over it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Collaboration -->
+  <section class="section">
+    <div class="section-label">The Collaboration</div>
+    <h2>What Ecrof brings.<br><em>What your team builds on top of it.</em></h2>
+
+    <p>
+      This engagement is designed to be sequenced. Ecrof handles the documentation and
+      knowledge packaging phase. Your team handles the deployment and systems phase.
+      Both are necessary. Each performs better with the other in place.
+    </p>
+
+    <div class="collab-box">
+      <div class="collab-row">
+        <div class="collab-col ecrof">
+          <h4>Ecrof Media</h4>
+          <ul>
+            <li>Extracts and packages El's operational knowledge into a complete working document</li>
+            <li>Covers communication style, client intelligence, offer positioning, decision logic, and workflow</li>
+            <li>Delivers a reference El and the team can use immediately</li>
+            <li>Conducts a handoff to confirm accuracy before anything is built on top of it</li>
+            <li>Revision window after delivery</li>
+          </ul>
+        </div>
+        <div class="collab-col partner">
+          <h4>Your Team</h4>
+          <ul>
+            <li>Deploys communications and lead generation infrastructure on top of the Brain</li>
+            <li>Builds connected workflows and routing systems with accurate inputs</li>
+            <li>Manages ongoing performance and optimization</li>
+            <li>Brings growth and systems expertise the Brain enables — not replaces</li>
+          </ul>
+        </div>
+      </div>
+      <div class="collab-note">
+        The Brain is the operating reference. Your systems are what run from it.
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- Next Step -->
+  <section class="section">
+    <div class="section-label">Next Step</div>
+    <h2><em>Get El on a call. Align on scope.<br>Send the proposal.</em></h2>
+    <p>
+      This overview gives your team and El a clear picture of what the Business Brain is,
+      why it maps directly to what she described, and how it works alongside the
+      systems your team would deploy.
+    </p>
+    <p>
+      The next step is a three-way call — El, your team, and Ecrof — to confirm the
+      engagement, align on sequence, and work out the commercial terms between our teams.
+    </p>
+
+    <div class="cta-block">
+      <h3>Ready when you are.</h3>
+      <p>
+        Reach out to coordinate the introduction and confirm the path forward
+        before the proposal goes to El.
+      </p>
+      <div class="contact-pill">
+        <strong>Toure Young</strong> · Ecrof Media Co · toure@ecrofmedia.com
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-brand"><span>Ecrof Media Co</span> · Business Brain Overview</div>
+    <div class="footer-note">Prepared for Todd Karaim &amp; team · April 2026</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
